@@ -1,0 +1,206 @@
+.match-settings-page {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.match-settings-page .page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.match-settings-page .back-button {
+  padding: 0.5rem 0.75rem;
+  font-size: 1.25rem;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.match-settings-page .back-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.match-settings-page .page-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.opponent-info {
+  margin-bottom: 1.5rem;
+}
+
+.opponent-info h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.6;
+  margin: 0 0 0.75rem;
+}
+
+.opponent-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 12px;
+}
+
+.opponent-nickname {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.opponent-tier {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+  background: rgba(102, 126, 234, 0.3);
+  border-radius: 20px;
+  color: #a5b4fc;
+}
+
+.setting-section {
+  margin-bottom: 1.5rem;
+}
+
+.setting-section h2 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.6;
+  margin: 0 0 0.75rem;
+}
+
+.option-group {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.option-button {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.option-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.option-button.selected {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+  border-color: rgba(102, 126, 234, 0.5);
+  color: #fff;
+}
+
+.handicap-board {
+  display: flex;
+  gap: 0.5rem;
+  height: 140px;
+}
+
+.handicap-player {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  user-select: none;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.handicap-player:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.handicap-player.left.active {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(37, 99, 235, 0.2) 100%);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.handicap-player.right.active {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.2) 0%, rgba(220, 38, 38, 0.2) 100%);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.handicap-player-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+.handicap-player-score {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.handicap-minus-button {
+  position: absolute;
+  bottom: 0.5rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.handicap-minus-button:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.handicap-minus-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.handicap-divider {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1px;
+}
+
+.start-button {
+  width: 100%;
+  padding: 1rem;
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.start-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.start-button:active {
+  transform: translateY(0);
+}

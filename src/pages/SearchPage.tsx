@@ -38,8 +38,7 @@ function SearchPage() {
   };
 
   const handleSelectOpponent = (opponent: SearchResult) => {
-    // TODO: 선택한 상대방 정보를 다음 페이지로 전달
-    alert(`${opponent.nickname}님을 상대방으로 선택했습니다.`);
+    navigate('/match-settings', { state: { opponent } });
   };
 
   const handleBack = () => {
