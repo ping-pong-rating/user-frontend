@@ -5,8 +5,7 @@ function OpponentSelectPage() {
   const navigate = useNavigate();
 
   const handleQRScan = () => {
-    // TODO: QR 스캔 기능 구현
-    alert('QR 스캔 기능은 준비 중입니다.');
+    navigate('/qr-scan');
   };
 
   const handleSearch = () => {

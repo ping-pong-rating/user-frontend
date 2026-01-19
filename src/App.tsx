@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
 import HomePage from './pages/HomePage';
 import OpponentSelectPage from './pages/OpponentSelectPage';
+import QRScanPage from './pages/QRScanPage';
 import SearchPage from './pages/SearchPage';
 import GuestAddPage from './pages/GuestAddPage';
 import MatchSettingsPage from './pages/MatchSettingsPage';
@@ -44,6 +45,14 @@ function App() {
           element={
             <PrivateRoute>
               <OpponentSelectPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/qr-scan"
+          element={
+            <PrivateRoute>
+              <QRScanPage />
             </PrivateRoute>
           }
         />
