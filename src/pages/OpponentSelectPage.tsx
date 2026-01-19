@@ -14,8 +14,7 @@ function OpponentSelectPage() {
   };
 
   const handleGuestAdd = () => {
-    // TODO: 비회원 추가 페이지로 이동
-    alert('비회원 추가 기능은 준비 중입니다.');
+    navigate('/guest-add');
   };
 
   const handleBack = () => {

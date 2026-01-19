@@ -87,10 +87,10 @@ function ScoreboardPage() {
     let newOpponentScore = opponentScore;
 
     if (player === 'me') {
-      newMyScore = Math.max(0, myScore + delta);
+      newMyScore = Math.max(getInitialScore('me'), myScore + delta);
       setMyScore(newMyScore);
     } else {
-      newOpponentScore = Math.max(0, opponentScore + delta);
+      newOpponentScore = Math.max(getInitialScore('opponent'), opponentScore + delta);
       setOpponentScore(newOpponentScore);
     }
 
@@ -131,26 +131,51 @@ function ScoreboardPage() {
       opponentScore,
       winner,
     };
-    setSetRecords((prev) => [...prev, record]);
+    const updatedRecords = [...setRecords, record];
 
     if (winner === 'me') {
       const newMySets = mySets + 1;
-      setMySets(newMySets);
       if (newMySets >= setsToWin) {
-        alert('축하합니다! 경기에서 승리했습니다!');
-        navigate('/');
+        navigate('/match-complete', {
+          state: {
+            result: {
+              myName: '나',
+              opponentName: settings?.opponent.nickname || '상대방',
+              mySets: newMySets,
+              opponentSets,
+              setRecords: updatedRecords,
+              totalSets,
+              matchWinner: 'me',
+            },
+            settings,
+          },
+        });
         return;
       }
+      setMySets(newMySets);
     } else {
       const newOpponentSets = opponentSets + 1;
-      setOpponentSets(newOpponentSets);
       if (newOpponentSets >= setsToWin) {
-        alert('경기에서 패배했습니다.');
-        navigate('/');
+        navigate('/match-complete', {
+          state: {
+            result: {
+              myName: '나',
+              opponentName: settings?.opponent.nickname || '상대방',
+              mySets,
+              opponentSets: newOpponentSets,
+              setRecords: updatedRecords,
+              totalSets,
+              matchWinner: 'opponent',
+            },
+            settings,
+          },
+        });
         return;
       }
+      setOpponentSets(newOpponentSets);
     }
 
+    setSetRecords(updatedRecords);
     setIsLeftSide((prev) => !prev);
     setCurrentSet((prev) => prev + 1);
     setMyScore(getInitialScore('me'));

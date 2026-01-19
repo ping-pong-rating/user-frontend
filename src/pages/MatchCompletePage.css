@@ -1,0 +1,186 @@
+.match-complete-page {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.complete-title {
+  text-align: center;
+  font-size: 1.75rem;
+  margin: 0 0 1.5rem 0;
+  color: #ffd700;
+}
+
+.complete-title::before,
+.complete-title::after {
+  content: '🏆 ';
+}
+
+.complete-title::after {
+  content: ' 🏆';
+}
+
+.winner-box {
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.winner-box.victory {
+  border-color: rgba(102, 126, 234, 0.4);
+  background: rgba(102, 126, 234, 0.1);
+}
+
+.winner-box.defeat {
+  border-color: rgba(255, 107, 107, 0.4);
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.winner-name {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.winner-box.victory .winner-name {
+  color: #a5b4fc;
+}
+
+.winner-box.defeat .winner-name {
+  color: #fca5a5;
+}
+
+.final-score {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5rem;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 1.5rem 0;
+}
+
+.set-results {
+  margin-bottom: 1.5rem;
+}
+
+.section-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0 0 1rem 0;
+  opacity: 0.9;
+}
+
+.set-list {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+}
+
+.set-row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.set-label {
+  width: 60px;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.set-score {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.set-result {
+  width: 30px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.set-result.win {
+  color: #4ade80;
+}
+
+.set-result.lose {
+  color: #f87171;
+}
+
+.action-buttons {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.action-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.share-button {
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+}
+
+.share-button::before {
+  content: '📤';
+}
+
+.share-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.rematch-button {
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+}
+
+.rematch-button::before {
+  content: '🔄';
+}
+
+.rematch-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.home-button {
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+}
+
+.home-button::before {
+  content: '🏠';
+}
+
+.home-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}

@@ -3,8 +3,10 @@ import LoginPage from './pages/LoginPage';
 import HomePage from './pages/HomePage';
 import OpponentSelectPage from './pages/OpponentSelectPage';
 import SearchPage from './pages/SearchPage';
+import GuestAddPage from './pages/GuestAddPage';
 import MatchSettingsPage from './pages/MatchSettingsPage';
 import ScoreboardPage from './pages/ScoreboardPage';
+import MatchCompletePage from './pages/MatchCompletePage';
 import './App.css';
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -54,6 +56,14 @@ function App() {
           }
         />
         <Route
+          path="/guest-add"
+          element={
+            <PrivateRoute>
+              <GuestAddPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
           path="/match-settings"
           element={
             <PrivateRoute>
@@ -66,6 +76,14 @@ function App() {
           element={
             <PrivateRoute>
               <ScoreboardPage />
+            </PrivateRoute>
+          }
+        />
+        <Route
+          path="/match-complete"
+          element={
+            <PrivateRoute>
+              <MatchCompletePage />
             </PrivateRoute>
           }
         />
