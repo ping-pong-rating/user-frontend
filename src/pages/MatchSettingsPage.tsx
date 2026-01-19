@@ -20,11 +20,14 @@ function MatchSettingsPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const opponent = location.state?.opponent as Opponent | undefined;
+  const initialTotalSets = location.state?.totalSets as number | undefined;
+  const initialCourtPosition = location.state?.courtPosition as CourtPosition | undefined;
+  const initialFirstServer = location.state?.firstServer as FirstServer | undefined;
   const initialHandicap = location.state?.handicap as Handicap | undefined;
 
-  const [totalSets, setTotalSets] = useState(3);
-  const [courtPosition, setCourtPosition] = useState<CourtPosition>('left');
-  const [firstServer, setFirstServer] = useState<FirstServer>('me');
+  const [totalSets, setTotalSets] = useState(initialTotalSets || 3);
+  const [courtPosition, setCourtPosition] = useState<CourtPosition>(initialCourtPosition || 'left');
+  const [firstServer, setFirstServer] = useState<FirstServer>(initialFirstServer || 'me');
   const [myHandicap, setMyHandicap] = useState(
     initialHandicap?.receiver === 'me' ? initialHandicap.points : 0
   );
