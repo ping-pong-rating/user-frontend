@@ -52,8 +52,14 @@ function MatchSettingsPage() {
     navigate('/scoreboard', { state: { settings } });
   };
 
+  const isFromRematch = initialTotalSets !== undefined;
+
   const handleBack = () => {
-    navigate(-1);
+    if (isFromRematch) {
+      navigate('/opponent-select');
+    } else {
+      navigate(-1);
+    }
   };
 
   const handleMyHandicapChange = (delta: number) => {

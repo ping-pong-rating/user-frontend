@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './GuestAddPage.css';
 
@@ -6,6 +6,18 @@ function GuestAddPage() {
   const navigate = useNavigate();
   const [nickname, setNickname] = useState('');
   const [tier, setTier] = useState<number | null>(null);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,23 +65,39 @@ function GuestAddPage() {
         </div>
 
         <div className="form-group">
-          <label htmlFor="tier">부수 (선택사항)</label>
-          <select
-            id="tier"
-            className="form-select"
-            value={tier ?? ''}
-            onChange={(e) => setTier(e.target.value ? Number(e.target.value) : null)}
-          >
-            <option value="">미설정</option>
-            {[...Array(9)].map((_, i) => {
-              const tierValue = i + 1;
-              return (
-                <option key={tierValue} value={tierValue}>
-                  {tierValue}부
-                </option>
-              );
-            })}
-          </select>
+          <label>부수 (선택사항)</label>
+          <div className="custom-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className="dropdown-toggle"
+              onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+            >
+              <span>{tier === null ? '미설정' : `${tier}부`}</span>
+              <span className={`dropdown-arrow ${isDropdownOpen ? 'open' : ''}`}>▼</span>
+            </button>
+            {isDropdownOpen && (
+              <ul className="dropdown-menu">
+                <li
+                  className={tier === null ? 'selected' : ''}
+                  onClick={() => { setTier(null); setIsDropdownOpen(false); }}
+                >
+                  미설정
+                </li>
+                {[...Array(9)].map((_, i) => {
+                  const tierValue = i + 1;
+                  return (
+                    <li
+                      key={tierValue}
+                      className={tier === tierValue ? 'selected' : ''}
+                      onClick={() => { setTier(tierValue); setIsDropdownOpen(false); }}
+                    >
+                      {tierValue}부
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
         </div>
       </form>
 

@@ -10,16 +10,6 @@
   text-align: center;
   font-size: 1.75rem;
   margin: 0 0 1.5rem 0;
-  color: #ffd700;
-}
-
-.complete-title::before,
-.complete-title::after {
-  content: '🏆 ';
-}
-
-.complete-title::after {
-  content: ' 🏆';
 }
 
 .winner-box {
@@ -40,18 +30,26 @@
   background: rgba(255, 107, 107, 0.1);
 }
 
-.winner-name {
+.result-text {
   margin: 0 0 0.75rem 0;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
 }
 
-.winner-box.victory .winner-name {
+.winner-box.victory .result-text {
   color: #a5b4fc;
 }
 
-.winner-box.defeat .winner-name {
+.winner-box.defeat .result-text {
   color: #fca5a5;
+}
+
+.trophy {
+  font-size: 1.5rem;
 }
 
 .final-score {
