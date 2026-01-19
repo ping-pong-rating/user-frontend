@@ -52,7 +52,6 @@ function MatchCompletePage() {
     );
   }
 
-  const winnerName = result.matchWinner === 'me' ? result.myName : result.opponentName;
   const isVictory = result.matchWinner === 'me';
 
   const allSets = Array.from({ length: result.totalSets }, (_, i) => {
@@ -88,10 +87,13 @@ function MatchCompletePage() {
 
   return (
     <div className="match-complete-page">
-      <h1 className="complete-title">경기 완료!</h1>
+      <h1 className="complete-title">경기 종료</h1>
 
       <div className={`winner-box ${isVictory ? 'victory' : 'defeat'}`}>
-        <p className="winner-name">{winnerName} 승리!</p>
+        <p className="result-text">
+          {isVictory ? '승리' : '패배'}
+          {isVictory && <span className="trophy">🏆</span>}
+        </p>
         <p className="final-score">
           {result.mySets} : {result.opponentSets}
         </p>

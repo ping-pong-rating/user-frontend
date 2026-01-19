@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import './ScoreboardPage.css';
 
@@ -48,6 +48,7 @@ function ScoreboardPage() {
   const [currentServer, setCurrentServer] = useState<'me' | 'opponent'>(
     settings?.firstServer || 'me'
   );
+  const [confirmedSetWinner, setConfirmedSetWinner] = useState<'me' | 'opponent' | null>(null);
 
   const totalSets = settings?.totalSets || 3;
   const pointsToWin = 11;
@@ -80,7 +81,7 @@ function ScoreboardPage() {
   };
 
   const handleScoreChange = (player: 'me' | 'opponent', delta: number) => {
-    // 세트가 이미 완료되었으면 점수 증가 불가 (감소는 허용)
+    // 세트 완료 시 점수 증가 불가 (감소는 허용)
     if (isSetComplete && delta > 0) return;
 
     let newMyScore = myScore;
@@ -109,9 +110,22 @@ function ScoreboardPage() {
 
   const setWinner = checkSetWin();
   const isSetComplete = setWinner !== null;
+  const isDeuce = myScore >= 10 && opponentScore >= 10;
+
+  // 세트 완료 시 첫 번째 승자를 기록, 미완료 시 초기화
+  useEffect(() => {
+    if (isSetComplete && confirmedSetWinner === null) {
+      setConfirmedSetWinner(setWinner);
+    } else if (!isSetComplete && confirmedSetWinner !== null) {
+      setConfirmedSetWinner(null);
+    }
+  }, [isSetComplete, setWinner, confirmedSetWinner]);
+
+  // 버튼 활성화: 세트 완료 + 승자가 처음 승자와 동일
+  const canProceed = isSetComplete && (confirmedSetWinner === null || confirmedSetWinner === setWinner);
 
   // 이번 세트 승자가 경기를 이기는지 확인
-  const isMatchEnd = isSetComplete && (
+  const isMatchEnd = canProceed && (
     (setWinner === 'me' && mySets + 1 >= setsToWin) ||
     (setWinner === 'opponent' && opponentSets + 1 >= setsToWin)
   );
@@ -181,6 +195,7 @@ function ScoreboardPage() {
     setMyScore(getInitialScore('me'));
     setOpponentScore(getInitialScore('opponent'));
     setCurrentServer(winner === 'me' ? 'opponent' : 'me');
+    setConfirmedSetWinner(null);
   };
 
   const handleQuit = () => {
@@ -253,9 +268,12 @@ function ScoreboardPage() {
         ))}
       </div>
 
-      <div className="scoreboard">
-        <div className="player-section left" onClick={() => handleLeftScore(1)}>
-          {leftHasServe && <span className="serve-indicator">SERVE</span>}
+      {isDeuce && <div className="deuce-indicator">DEUCE</div>}
+
+      <div className={`scoreboard ${isDeuce ? 'deuce' : ''}`}>
+        <div className={`player-section left ${isSetComplete && (leftPlayer.isMe ? setWinner === 'me' : setWinner === 'opponent') ? 'winner' : ''}`} onClick={() => handleLeftScore(1)}>
+          {leftHasServe && !isSetComplete && <span className="serve-indicator">SERVE</span>}
+          {isSetComplete && (leftPlayer.isMe ? setWinner === 'me' : setWinner === 'opponent') && <span className="win-indicator">WIN</span>}
           <span className="player-name">{leftPlayer.name}</span>
           <span className="player-score">{leftPlayer.score}</span>
           <button
@@ -271,8 +289,9 @@ function ScoreboardPage() {
 
         <div className="divider" />
 
-        <div className="player-section right" onClick={() => handleRightScore(1)}>
-          {rightHasServe && <span className="serve-indicator">SERVE</span>}
+        <div className={`player-section right ${isSetComplete && (rightPlayer.isMe ? setWinner === 'me' : setWinner === 'opponent') ? 'winner' : ''}`} onClick={() => handleRightScore(1)}>
+          {rightHasServe && !isSetComplete && <span className="serve-indicator">SERVE</span>}
+          {isSetComplete && (rightPlayer.isMe ? setWinner === 'me' : setWinner === 'opponent') && <span className="win-indicator">WIN</span>}
           <span className="player-name">{rightPlayer.name}</span>
           <span className="player-score">{rightPlayer.score}</span>
           <button
@@ -288,9 +307,9 @@ function ScoreboardPage() {
       </div>
 
       <button
-        className={`next-set-button ${!isSetComplete ? 'disabled' : ''}`}
+        className={`next-set-button ${!canProceed ? 'disabled' : ''}`}
         onClick={handleNextSet}
-        disabled={!isSetComplete}
+        disabled={!canProceed}
       >
         {isMatchEnd ? '경기 종료' : '다음 세트'}
       </button>
