@@ -1,40 +1,74 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './QRScanPage.css';
+
+type CameraStatus = 'loading' | 'granted' | 'denied' | 'blocked';
 
 function QRScanPage() {
   const navigate = useNavigate();
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [hasCamera, setHasCamera] = useState(true);
+  const streamRef = useRef<MediaStream | null>(null);
+  const [cameraStatus, setCameraStatus] = useState<CameraStatus>('loading');
   const [showMyQR, setShowMyQR] = useState(false);
 
-  useEffect(() => {
-    let stream: MediaStream | null = null;
+  const startCamera = useCallback(async () => {
+    setCameraStatus('loading');
 
-    const startCamera = async () => {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: 'environment' },
-        });
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
+    // 기존 스트림 정리
+    if (streamRef.current) {
+      streamRef.current.getTracks().forEach((track) => track.stop());
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'environment' },
+      });
+      streamRef.current = stream;
+      setCameraStatus('granted');
+    } catch (err) {
+      console.error('카메라 접근 오류:', err);
+
+      // 권한이 영구 거부되었는지 확인
+      if (err instanceof DOMException) {
+        if (err.name === 'NotAllowedError') {
+          // 권한 상태 확인
+          try {
+            const permission = await navigator.permissions.query({ name: 'camera' as PermissionName });
+            if (permission.state === 'denied') {
+              setCameraStatus('blocked');
+            } else {
+              setCameraStatus('denied');
+            }
+          } catch {
+            setCameraStatus('denied');
+          }
+        } else {
+          setCameraStatus('denied');
         }
-      } catch (err) {
-        console.error('카메라 접근 오류:', err);
-        setHasCamera(false);
+      } else {
+        setCameraStatus('denied');
       }
-    };
+    }
+  }, []);
 
+  useEffect(() => {
     if (!showMyQR) {
       startCamera();
     }
 
     return () => {
-      if (stream) {
-        stream.getTracks().forEach((track) => track.stop());
+      if (streamRef.current) {
+        streamRef.current.getTracks().forEach((track) => track.stop());
       }
     };
-  }, [showMyQR]);
+  }, [showMyQR, startCamera]);
+
+  // video 요소가 렌더링된 후 스트림 연결
+  useEffect(() => {
+    if (cameraStatus === 'granted' && videoRef.current && streamRef.current) {
+      videoRef.current.srcObject = streamRef.current;
+    }
+  }, [cameraStatus]);
 
   const handleBack = () => {
     navigate(-1);
@@ -81,7 +115,7 @@ function QRScanPage() {
       </header>
 
       <div className="camera-container">
-        {hasCamera ? (
+        {cameraStatus === 'granted' && (
           <>
             <video
               ref={videoRef}
@@ -97,9 +131,32 @@ function QRScanPage() {
               <div className="corner bottom-right" />
             </div>
           </>
-        ) : (
+        )}
+        {cameraStatus === 'loading' && (
+          <div className="camera-loading">
+            <p>카메라 연결 중...</p>
+          </div>
+        )}
+        {cameraStatus === 'denied' && (
           <div className="camera-error">
-            <p>카메라에 접근할 수 없습니다</p>
+            <p className="error-title">카메라 권한이 필요합니다</p>
+            <p className="error-desc">
+              QR 코드를 스캔하려면<br />
+              카메라 접근을 허용해주세요.
+            </p>
+          </div>
+        )}
+        {cameraStatus === 'blocked' && (
+          <div className="camera-error">
+            <p className="error-title">카메라 접근이 차단되었습니다</p>
+            <p className="error-desc">
+              브라우저 설정에서 카메라 권한을<br />
+              허용으로 변경해주세요.
+            </p>
+            <div className="setting-guide">
+              <p>설정 방법:</p>
+              <p>주소창 왼쪽 자물쇠 아이콘 클릭<br />→ 카메라 → 허용</p>
+            </div>
           </div>
         )}
       </div>
