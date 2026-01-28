@@ -93,3 +93,54 @@
   margin: 0;
   text-align: center;
 }
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  gap: 1rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.divider span {
+  font-size: 0.85rem;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+
+.kakao-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000000;
+  background: #FEE500;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kakao-login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(254, 229, 0, 0.3);
+}
+
+.kakao-login-button:active {
+  transform: translateY(0);
+}
+
+.kakao-icon {
+  flex-shrink: 0;
+}

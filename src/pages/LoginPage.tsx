@@ -3,6 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { authApi } from '../api';
 import './LoginPage.css';
 
+const KAKAO_CLIENT_ID = import.meta.env.VITE_KAKAO_CLIENT_ID;
+const KAKAO_REDIRECT_URI = `${window.location.origin}/auth/kakao/callback`;
+
 function LoginPage() {
   const navigate = useNavigate();
   const [id, setId] = useState('');
@@ -28,6 +31,11 @@ function LoginPage() {
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleKakaoLogin = () => {
+    const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?response_type=code&client_id=${KAKAO_CLIENT_ID}&redirect_uri=${encodeURIComponent(KAKAO_REDIRECT_URI)}`;
+    window.location.href = kakaoAuthUrl;
   };
 
   return (
@@ -62,6 +70,17 @@ function LoginPage() {
             {isLoading ? '로그인 중...' : '로그인'}
           </button>
         </form>
+
+        <div className="divider">
+          <span>또는</span>
+        </div>
+
+        <button className="kakao-login-button" onClick={handleKakaoLogin}>
+          <svg className="kakao-icon" viewBox="0 0 24 24" width="20" height="20">
+            <path d="M12 3C6.477 3 2 6.463 2 10.691c0 2.722 1.803 5.109 4.517 6.462-.197.735-.715 2.665-.82 3.079-.13.512.187.504.394.367.162-.107 2.582-1.752 3.632-2.464.738.11 1.499.167 2.277.167 5.523 0 10-3.463 10-7.691S17.523 3 12 3z" fill="#000000"/>
+          </svg>
+          카카오 로그인
+        </button>
       </div>
     </div>
   );

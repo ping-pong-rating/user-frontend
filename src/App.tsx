@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LoginPage from './pages/LoginPage';
+import KakaoCallbackPage from './pages/KakaoCallbackPage';
 import HomePage from './pages/HomePage';
 import OpponentSelectPage from './pages/OpponentSelectPage';
 import QRScanPage from './pages/QRScanPage';
@@ -29,6 +30,14 @@ function App() {
           element={
             <PublicRoute>
               <LoginPage />
+            </PublicRoute>
+          }
+        />
+        <Route
+          path="/auth/kakao/callback"
+          element={
+            <PublicRoute>
+              <KakaoCallbackPage />
             </PublicRoute>
           }
         />
