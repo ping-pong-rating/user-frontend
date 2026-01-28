@@ -7,7 +7,10 @@
       "Bash(npm run build:*)",
       "Bash(npm run dev:*)",
       "Bash(pkill:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(gh pr create:*)",
+      "Bash(brew install:*)",
+      "Bash(gh auth status:*)"
     ]
   }
 }

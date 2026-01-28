@@ -25,6 +25,13 @@ export const authApi = {
     return response.data;
   },
 
+  kakaoLogin: async (code: string): Promise<LoginResponse> => {
+    const response = await apiClient.post<LoginResponse>('/auth/kakao', {
+      code,
+    });
+    return response.data;
+  },
+
   refresh: async (refreshToken: string): Promise<RefreshResponse> => {
     const response = await apiClient.post<RefreshResponse>('/auth/refresh', {
       refreshToken,
